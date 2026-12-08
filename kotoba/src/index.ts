@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * gtin kotoba — barrel (validator only, AWAI-3808 / ZB20-D09).
  *

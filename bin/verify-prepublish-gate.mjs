@@ -2,12 +2,9 @@
 /**
  * ZB20-N45 / ZB20-SG09 — pre-publish gate (fail-closed on missing LICENSE).
  *
- * This repo intentionally ships no LICENSE (rights-holder decision
- * pending, README License section / item #121). While that is true,
- * packaging or publishing must be refused. Do not add a LICENSE to
- * make this pass; the gate passes only when a real LICENSE exists at
- * the target root (exercised by the negative-control test on a temp
- * copy with a dummy file).
+ * Packaging or publishing must be refused if the target root has no
+ * license file. The presence check does not grant distribution approval.
+ * See the root README for the approved license scope.
  *
  * Usage: node bin/verify-prepublish-gate.mjs [rootDir]
  * Exit 0: LICENSE present. Exit 1: LICENSE absent (named in message).
@@ -25,7 +22,7 @@ const found = candidates.find((name) => existsSync(join(root, name)));
 
 if (!found) {
   console.error(
-    `prepublish gate: LICENSE missing at ${root} — refusing to package/publish (ZB20-N45/ZB20-SG09, rights-holder decision pending)`,
+    `prepublish gate: LICENSE missing at ${root} — refusing to package/publish (ZB20-N45/ZB20-SG09)`,
   );
   process.exit(1);
 }

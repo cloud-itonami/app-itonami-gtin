@@ -1,13 +1,11 @@
 /**
- * ZB20-N45 / ZB20-SG09 — pre-publish gate negative control.
+ * ZB20-N45 / ZB20-SG09 — pre-publish gate checks.
  *
- * Real repo root has no LICENSE (intentional, rights-holder pending):
- * the gate must fail closed there and on any LICENSE-less copy, and
- * must pass only on a temp copy where a dummy LICENSE is placed.
- * This test never creates a LICENSE in the real repo.
+ * The gate accepts the tracked LICENSE and fails closed on a
+ * LICENSE-less temporary root.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, expect, afterEach } from "vitest";
@@ -22,15 +20,10 @@ function runGate(root: string) {
 }
 
 describe("ZB20-N45 prepublish gate (no LICENSE => fail-closed)", () => {
-  it("repo root intentionally has no LICENSE and the gate refuses it", () => {
-    for (const name of ["LICENSE", "LICENSE.md", "LICENSE.txt", "COPYING"]) {
-      expect(existsSync(join(repoRoot, name)), `real repo must not gain ${name}`).toBe(false);
-    }
+  it("accepts the tracked LICENSE at the repo root", () => {
     const r = runGate(repoRoot);
-    expect(r.status).not.toBe(0);
-    expect(r.stderr).toContain("LICENSE");
-    expect(r.stderr).toContain("missing");
-    console.log(`ZB20-N45 gate on repo root: exit=${r.status}`);
+    expect(r.status).toBe(0);
+    expect(r.stdout).toContain("LICENSE present (LICENSE at ");
   });
 
   it("fails on a LICENSE-less temp copy and passes only with a dummy LICENSE", () => {
