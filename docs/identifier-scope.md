@@ -65,5 +65,6 @@ repos' `parity_vectors.mjs` files linked above.
 
 ## License note
 
-This repo ships no `LICENSE` file. See the License section of the repo root
-`README.md` for what that means and why.
+See the [repository license scope](../README.md#license) for the
+AGPL-3.0-or-later grant covering the original documentation and its
+exclusions for third-party material, including the cited examples.

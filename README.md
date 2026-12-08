@@ -103,15 +103,14 @@ rightmost payload digit. `isValidGtin` applies it to all four lengths.
 
 ```console
 $ cd kotoba && npm install && npm test
-$ node bin/verify-prepublish-gate.mjs   # from repo root; exit 1 while LICENSE is absent
+$ node bin/verify-prepublish-gate.mjs   # from repo root; exit 1 if LICENSE is absent
 ```
 
 `npm test` runs the identifier-scope pins, README examples, the
 ZB20-N41 exhaustive single-digit + adjacent-transposition sweep over
 every valid vector, ZB20-D09/N42 validator-only and holder-field guards,
-and the ZB20-N45 pre-publish gate negative control (a temp copy passes
-only with a dummy `LICENSE`; the real repo has none and must fail the
-gate). Note the GS1 modulo-10 blind spot pinned in the sweep: swapping
+and the ZB20-N45 pre-publish gate checks (the repo root passes with its
+`LICENSE`; a temporary root fails until a license file is present). Note the GS1 modulo-10 blind spot pinned in the sweep: swapping
 adjacent digits differing by 5 changes the weighted sum by a multiple
 of 10, so that transposition yields another valid GTIN by construction.
 
@@ -125,15 +124,23 @@ Basic Guide worked JAN example.
 
 ## License
 
-This repository ships no `LICENSE` file, deliberately: the license and the
-rights-holder name for the parts created here
-(`docs/identifier-scope.md`, the `identifier scope pins` block added to
-`kotoba/test/gtin.test.ts`, and this section) are pending the owner's
-decision, and a published license cannot be taken back once public. Until
-that decision, do not treat any file here as carrying an implied license.
+`SPDX-License-Identifier: AGPL-3.0-or-later`
 
-There is no `data/` directory and no vendored third-party data, so there are
-no third-party dataset terms to keep. Check-digit example values are cited
-with their sources in
-[`docs/identifier-scope.md`](docs/identifier-scope.md) and remain under
-their sources' terms.
+[GNU Affero General Public License version 3 or later](LICENSE) applies
+to the first-party GTIN validator source marked with this SPDX identifier
+(`kotoba/src/index.ts`, `kotoba/src/types.ts`, and `kotoba/src/validator.ts`)
+and the original documentation in this README,
+[`kotoba/README.md`](kotoba/README.md), and
+[`docs/identifier-scope.md`](docs/identifier-scope.md).
+The owner recorded this decision on 2026-12-03 in Legal #110 (e11501).
+
+The license excludes GS1, ISBN agency, and ISSN International Centre
+data and standards text, as well as third-party material. The cited
+check-digit examples and other third-party material remain under their
+respective source terms. The [identifier scope](docs/identifier-scope.md)
+records the example sources. This repository has no `data/` directory
+or vendored third-party dataset.
+
+The pre-publish gate checks for the presence of a license file. Passing
+that check does not itself authorize packaging, publication, or wider
+distribution.
