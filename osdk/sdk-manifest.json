@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gtin-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiGtin",
+  "ontologySha256": "d6355f3774655ff3b7dc628380f339c9d6e9536417e7ae8ecc21f6d4cdbe6393",
+  "ontologyMetadataSha256": "5421472f6e4eafa0a078894c84fa43318b1a40a2e6788f483a3dc1cce43ddba0",
+  "sdkTreeSha256": "a72dcc316fbdb17d98470d49bcaae36b1b47b891cc4e82fcfd1f8ad2786f256e",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "aa41383ec00f049789ce9910d4a5a89eee728ee976ee73ad25ca9dcc18c44f7c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9cb4ce27160f3433d108539f530f0cb3121bf40c10a60d07618201f310496705"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a6ae48ccd2eb38e4595f557f18b36453aeb638b0760aa0c4626a5da1559ae6c9"
+    },
+    {
+      "path": "sdk/ontology/actions/activateFormatProfile.ts",
+      "sha256": "7ed9377d973b3f2f0b7f1b76a01a99b79d65262041c2b7b4c6ad3477ea551165"
+    },
+    {
+      "path": "sdk/ontology/actions/canonicaliseBarcodeDigits.ts",
+      "sha256": "88327da9532a95239138ff9f54a2ba67337bb7cf4c677e8f3aafe935baecf44c"
+    },
+    {
+      "path": "sdk/ontology/actions/closeValidationBatch.ts",
+      "sha256": "0c6ed51331f5a998d89cd76e82691632b57227b9022dc30b153019e6bef5f9bf"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateModulo10Rule.ts",
+      "sha256": "0b2d0013086ccf8bcd720f45c20248f20d982d0051052d8ad1e8cbd89ddbecd2"
+    },
+    {
+      "path": "sdk/ontology/actions/validateBarcodeShape.ts",
+      "sha256": "2ad4b9d13f6e175f9029fede670ff0529823e628a2eef4ef91ec585121865d8e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "440fd95600b5747fc7555e55dfe233dcb91efd18b81778b7422cdd9d90594017"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ee0e481fbf00dc1f754b110e6eb72abb246533eb00af7fbd32dee8ac2379eecd"
+    },
+    {
+      "path": "sdk/ontology/objects/BarcodeIdentifier.ts",
+      "sha256": "db49d99f232a4d12a18a1ac3995395d91bf43cd233b216eac40866b2e82d3fc5"
+    },
+    {
+      "path": "sdk/ontology/objects/FormatProfile.ts",
+      "sha256": "401906fc4a781d114edbb0a9e3ad96c9b91304895c517196d7af7c9388c6f6b1"
+    },
+    {
+      "path": "sdk/ontology/objects/Modulo10Rule.ts",
+      "sha256": "4a48495997a255edd5a1308cd94d62190057f01f31cb255e9e958de200986ba1"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationBatch.ts",
+      "sha256": "2595914597a6e6089e2b96c918ea9e9f7a81099454c1937b4c9aa36f7d97909a"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationResult.ts",
+      "sha256": "5e0f3baf7fc885422c9399ce67a9e8080f7220e708183b9f56d8d50e09a14c78"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
