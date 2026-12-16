@@ -3,6 +3,7 @@ export {
   canonicaliseBarcodeDigits,
   closeValidationBatch,
   deactivateModulo10Rule,
+  setExecutionMode,
   validateBarcodeShape,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
@@ -12,8 +13,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BarcodeIdentifier,
+  ExecutionModeRecord,
   FormatProfile,
+  RepositoryAnchor,
   Modulo10Rule,
+  SekaiShushuDomain,
   ValidationBatch,
   ValidationResult,
 } from './ontology/objects.js';

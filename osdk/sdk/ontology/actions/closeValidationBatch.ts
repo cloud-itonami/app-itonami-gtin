@@ -17,6 +17,12 @@ export namespace closeValidationBatch {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,20 +47,50 @@ export namespace closeValidationBatch {
       nullable: false;
       type: 'string';
     };
+    failedCount: {
+      displayName: 'FailedCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
+    isClosed: {
+      displayName: 'IsClosed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    openedAt: {
+      displayName: 'OpenedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    totalProcessed: {
-      displayName: 'TotalProcessed';
+    passedCount: {
+      displayName: 'PassedCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalBarcodes: {
+      displayName: 'TotalBarcodes';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -71,19 +107,15 @@ export namespace closeValidationBatch {
       nullable: false;
       type: 'string';
     };
-    validCount: {
-      displayName: 'ValidCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.
+   * Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.
    */
   export interface Params {
     readonly batchLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,23 +125,31 @@ export namespace closeValidationBatch {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly failedCount?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isClosed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly totalProcessed: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly openedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly passedCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalBarcodes: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.
+     * Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeValidationBatch.Params,
@@ -124,28 +164,33 @@ export namespace closeValidationBatch {
 }
 
 /**
- * Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.
+ * Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} batchLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} [failedCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"integer">} totalProcessed
+ * @param {ActionParam.PrimitiveType<"boolean">} [isClosed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [openedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} passedCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} totalBarcodes
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} validCount
  */
 export interface closeValidationBatch extends ActionDefinition<closeValidationBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeValidationBatch';
-    description: 'Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.';
+    description: 'Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.';
     displayName: 'Close Validation Batch';
     modifiedEntities: {
       ValidationBatch: {

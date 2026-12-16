@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-format-profile": {
       "apiName": "activate-format-profile",
-      "description": "Sets isActive to true on a FormatProfile, making it available for barcode validation.",
+      "description": "Sets a format profile to active status so it can be used for barcode validation.",
       "displayName": "Activate Format Profile",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,15 +92,6 @@
           "required": true,
           "typeClasses": []
         },
-        "formatName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FormatName",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,13 +136,40 @@
           "required": false,
           "typeClasses": []
         },
-        "padToLength": {
+        "moduloBase": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PadToLength",
+          "displayName": "ModuloBase",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "profileName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProfileName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "canonicalise-barcode-digits": {
       "apiName": "canonicalise-barcode-digits",
-      "description": "Left-zero-pads the rawInput to 14 digits and updates the canonicalDigits property.",
+      "description": "Left-zero-pads the raw barcode code to 14 digits and stores the canonical form.",
       "displayName": "Canonicalise Barcode Digits",
       "operations": [
         {
@@ -169,13 +205,22 @@
         }
       ],
       "parameters": {
-        "canonicalDigits": {
+        "canonicalCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalDigits",
+          "displayName": "CanonicalCode",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -187,13 +232,13 @@
           "required": true,
           "typeClasses": []
         },
-        "declaredFormat": {
+        "digitCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "DeclaredFormat",
-          "required": true,
+          "displayName": "DigitCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -276,13 +321,49 @@
             }
           }
         },
-        "rawInput": {
+        "gtinFormat": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RawInput",
+          "displayName": "GtinFormat",
           "required": true,
+          "typeClasses": []
+        },
+        "isShapeValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsShapeValid",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rawCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RawCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -318,7 +399,7 @@
     },
     "close-validation-batch": {
       "apiName": "close-validation-batch",
-      "description": "Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.",
+      "description": "Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.",
       "displayName": "Close Validation Batch",
       "operations": [
         {
@@ -336,6 +417,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -390,6 +480,15 @@
             }
           }
         },
+        "failedCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FailedCount",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -425,21 +524,57 @@
             }
           }
         },
-        "startedAt": {
+        "isClosed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsClosed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "openedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedAt",
+          "displayName": "OpenedAt",
           "required": false,
           "typeClasses": []
         },
-        "totalProcessed": {
+        "passedCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TotalProcessed",
+          "displayName": "PassedCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalBarcodes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalBarcodes",
           "required": true,
           "typeClasses": []
         },
@@ -450,15 +585,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "validCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ValidCount",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -476,7 +602,7 @@
     },
     "deactivate-modulo10-rule": {
       "apiName": "deactivate-modulo10-rule",
-      "description": "Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.",
+      "description": "Disables a modulo-10 check-digit rule, preventing its use in validation computations.",
       "displayName": "Deactivate Modulo-10 Rule",
       "operations": [
         {
@@ -485,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,21 +709,48 @@
             }
           }
         },
-        "isActive": {
+        "isEnabled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEnabled",
           "required": true,
           "typeClasses": []
         },
-        "modulus": {
+        "lastModifiedAt": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Modulus",
+          "displayName": "LastModifiedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleName",
           "required": true,
           "typeClasses": []
         },
@@ -610,15 +772,6 @@
           "required": true,
           "typeClasses": []
         },
-        "versionLabel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VersionLabel",
-          "required": false,
-          "typeClasses": []
-        },
         "weightSequence": {
           "dataType": {
             "type": "string"
@@ -632,24 +785,24 @@
       "rid": "ri.action.deactivate-modulo10-rule",
       "status": "ACTIVE"
     },
-    "validate-barcode-shape": {
-      "apiName": "validate-barcode-shape",
-      "description": "Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.",
-      "displayName": "Validate Barcode Shape",
+    "set-execution-mode": {
+      "apiName": "set-execution-mode",
+      "description": "Updates the governed execution mode between VALIDATE_ONLY and VALIDATE_AND_EXECUTE with egress posture binding.",
+      "displayName": "Set Execution Mode",
       "operations": [
         {
-          "objectTypeApiName": "BarcodeIdentifier",
+          "objectTypeApiName": "ExecutionModeRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "canonicalDigits": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CanonicalDigits",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -658,15 +811,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "declaredFormat": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeclaredFormat",
           "required": true,
           "typeClasses": []
         },
@@ -750,13 +894,243 @@
             }
           }
         },
-        "rawInput": {
+        "governedByDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RawInput",
+          "displayName": "GovernedByDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "mode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Mode",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "setAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SetAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.set-execution-mode",
+      "status": "ACTIVE"
+    },
+    "validate-barcode-shape": {
+      "apiName": "validate-barcode-shape",
+      "description": "Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.",
+      "displayName": "Validate Barcode Shape",
+      "operations": [
+        {
+          "objectTypeApiName": "BarcodeIdentifier",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "digitCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DigitCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "gtinFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GtinFormat",
+          "required": true,
+          "typeClasses": []
+        },
+        "isShapeValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsShapeValid",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "rawCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RawCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "submittedAt": {
@@ -793,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-gtin under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BarcodeIdentifier": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,28 +1278,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "validationResults",
+          "apiName": "barcodes",
           "cardinality": "MANY",
-          "displayName": "validationResults",
-          "linkTypeRid": "ri.BarcodeIdentifier.barcode-has-validation-result.ValidationResult",
+          "displayName": "barcodes",
+          "linkTypeRid": "ri.BarcodeIdentifier.barcode-belongs-to-batch.ValidationBatch",
+          "objectTypeApiName": "ValidationBatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "results",
+          "cardinality": "MANY",
+          "displayName": "results",
+          "linkTypeRid": "ri.BarcodeIdentifier.barcode-has-result.ValidationResult",
           "objectTypeApiName": "ValidationResult",
           "status": "ACTIVE"
         },
         {
-          "apiName": "formatProfiles",
-          "cardinality": "MANY",
-          "displayName": "formatProfiles",
-          "linkTypeRid": "ri.BarcodeIdentifier.barcode-matches-format.FormatProfile",
-          "objectTypeApiName": "FormatProfile",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gtin-barcode-validation-to-repository-anchor.BarcodeIdentifier",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "parentBatch",
+          "apiName": "canonicalDomain",
           "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ValidationBatch.batch-contains-barcode.BarcodeIdentifier",
-          "objectTypeApiName": "ValidationBatch",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gtin-barcode-validation-to-canonical-parent.BarcodeIdentifier",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -941,7 +1316,7 @@
         "aliases": [],
         "apiName": "BarcodeIdentifier",
         "datasources": [],
-        "description": "A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 code submitted for shape validation. Stores the raw input and its canonicalised 14-digit form.",
+        "description": "A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 barcode code submitted for shape and check-digit validation.",
         "displayName": "Barcode Identifier",
         "icon": {
           "color": "#2D72D2",
@@ -951,12 +1326,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "canonicalDigits": {
+          "canonicalCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CanonicalDigits",
-            "rid": "ri.BarcodeIdentifier.canonicalDigits",
+            "displayName": "CanonicalCode",
+            "rid": "ri.BarcodeIdentifier.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BarcodeIdentifier.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -975,12 +1362,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "declaredFormat": {
+          "digitCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "DeclaredFormat",
-            "rid": "ri.BarcodeIdentifier.declaredFormat",
+            "displayName": "DigitCount",
+            "rid": "ri.BarcodeIdentifier.digitCount",
             "status": {
               "type": "active"
             },
@@ -1035,12 +1422,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rawInput": {
+          "gtinFormat": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RawInput",
-            "rid": "ri.BarcodeIdentifier.rawInput",
+            "displayName": "GtinFormat",
+            "rid": "ri.BarcodeIdentifier.gtinFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isShapeValid": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsShapeValid",
+            "rid": "ri.BarcodeIdentifier.isShapeValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BarcodeIdentifier.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rawCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RawCode",
+            "rid": "ri.BarcodeIdentifier.rawCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BarcodeIdentifier.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1090,10 +1525,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "FormatProfile": {
+    "ExecutionModeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1102,12 +1537,218 @@
       },
       "linkTypes": [
         {
-          "apiName": "barcode",
+          "apiName": "batch",
           "cardinality": "ONE",
-          "displayName": "barcode",
+          "displayName": "batch",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BarcodeIdentifier.barcode-matches-format.FormatProfile",
-          "objectTypeApiName": "BarcodeIdentifier",
+          "linkTypeRid": "ri.ValidationBatch.validation-batch-governed-by-mode.ExecutionModeRecord",
+          "objectTypeApiName": "ValidationBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ExecutionModeRecord",
+        "datasources": [],
+        "description": "Governed execution-mode record controlling whether validation runs in VALIDATE_ONLY or VALIDATE_AND_EXECUTE posture.",
+        "displayName": "Execution Mode Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ExecutionModeRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ExecutionModeRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ExecutionModeRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ExecutionModeRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ExecutionModeRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ExecutionModeRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governedByDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernedByDigest",
+            "rid": "ri.ExecutionModeRecord.governedByDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Mode",
+            "rid": "ri.ExecutionModeRecord.mode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ExecutionModeRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ExecutionModeRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "setAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SetAt",
+            "rid": "ri.ExecutionModeRecord.setAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ExecutionModeRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ExecutionModeRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ExecutionModeRecord",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "FormatProfile": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "rules",
+          "cardinality": "MANY",
+          "displayName": "rules",
+          "linkTypeRid": "ri.FormatProfile.format-profile-uses-rule.Modulo10Rule",
+          "objectTypeApiName": "Modulo10Rule",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "result",
+          "cardinality": "ONE",
+          "displayName": "result",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ValidationResult.validation-result-references-profile.FormatProfile",
+          "objectTypeApiName": "ValidationResult",
           "status": "ACTIVE"
         }
       ],
@@ -1115,7 +1756,7 @@
         "aliases": [],
         "apiName": "FormatProfile",
         "datasources": [],
-        "description": "A named barcode format profile (GTIN-8, UPC-12, EAN-13, JAN-13, GTIN-14) defining expected digit length and padding rules.",
+        "description": "A configuration record defining the expected shape, length, and modulo-10 rule for a specific GTIN format.",
         "displayName": "Format Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1125,6 +1766,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.FormatProfile.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FormatProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1185,18 +1850,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formatName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FormatName",
-            "rid": "ri.FormatProfile.formatName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1221,12 +1874,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "padToLength": {
+          "moduloBase": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "PadToLength",
-            "rid": "ri.FormatProfile.padToLength",
+            "displayName": "ModuloBase",
+            "rid": "ri.FormatProfile.moduloBase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FormatProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "profileName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProfileName",
+            "rid": "ri.FormatProfile.profileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FormatProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1956,7 @@
     "Modulo10Rule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,21 +1965,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "validationResult",
+          "apiName": "profile",
           "cardinality": "ONE",
-          "displayName": "validationResult",
+          "displayName": "profile",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ValidationResult.validation-result-uses-rule.Modulo10Rule",
-          "objectTypeApiName": "ValidationResult",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "parentBatch",
-          "cardinality": "ONE",
-          "displayName": "parentBatch",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ValidationBatch.batch-uses-rule.Modulo10Rule",
-          "objectTypeApiName": "ValidationBatch",
+          "linkTypeRid": "ri.FormatProfile.format-profile-uses-rule.Modulo10Rule",
+          "objectTypeApiName": "FormatProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1298,7 +1978,7 @@
         "aliases": [],
         "apiName": "Modulo10Rule",
         "datasources": [],
-        "description": "The GS1 modulo-10 check-digit algorithm configuration: weight sequence, modulus, and digit-position mapping used by the validator.",
+        "description": "A rule record encoding the GS1 modulo-10 check-digit algorithm parameters used during barcode validation.",
         "displayName": "Modulo-10 Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1308,6 +1988,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Modulo10Rule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1368,24 +2060,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnabled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Modulo10Rule.isActive",
+            "displayName": "IsEnabled",
+            "rid": "ri.Modulo10Rule.isEnabled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modulus": {
+          "lastModifiedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "Modulus",
-            "rid": "ri.Modulo10Rule.modulus",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.Modulo10Rule.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Modulo10Rule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Modulo10Rule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleName",
+            "rid": "ri.Modulo10Rule.ruleName",
             "status": {
               "type": "active"
             },
@@ -1416,18 +2144,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "versionLabel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VersionLabel",
-            "rid": "ri.Modulo10Rule.versionLabel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "weightSequence": {
             "dataType": {
               "type": "string"
@@ -1450,7 +2166,7 @@
     "ValidationBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1459,19 +2175,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "batchBarcodes",
-          "cardinality": "MANY",
-          "displayName": "batchBarcodes",
-          "linkTypeRid": "ri.ValidationBatch.batch-contains-barcode.BarcodeIdentifier",
+          "apiName": "batch",
+          "cardinality": "ONE",
+          "displayName": "batch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BarcodeIdentifier.barcode-belongs-to-batch.ValidationBatch",
           "objectTypeApiName": "BarcodeIdentifier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "batchRules",
+          "apiName": "modes",
           "cardinality": "MANY",
-          "displayName": "batchRules",
-          "linkTypeRid": "ri.ValidationBatch.batch-uses-rule.Modulo10Rule",
-          "objectTypeApiName": "Modulo10Rule",
+          "displayName": "modes",
+          "linkTypeRid": "ri.ValidationBatch.validation-batch-governed-by-mode.ExecutionModeRecord",
+          "objectTypeApiName": "ExecutionModeRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1479,7 +2196,7 @@
         "aliases": [],
         "apiName": "ValidationBatch",
         "datasources": [],
-        "description": "A batch run that groups multiple BarcodeIdentifier validations under a single execution context for throughput measurement and reporting.",
+        "description": "A batch grouping of barcode identifiers submitted together for shape and check-digit validation.",
         "displayName": "Validation Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1495,6 +2212,18 @@
             },
             "displayName": "BatchLabel",
             "rid": "ri.ValidationBatch.batchLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValidationBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1549,6 +2278,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "failedCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FailedCount",
+            "rid": "ri.ValidationBatch.failedCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1561,24 +2302,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "isClosed": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.ValidationBatch.startedAt",
+            "displayName": "IsClosed",
+            "rid": "ri.ValidationBatch.isClosed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalProcessed": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValidationBatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.ValidationBatch.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "passedCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TotalProcessed",
-            "rid": "ri.ValidationBatch.totalProcessed",
+            "displayName": "PassedCount",
+            "rid": "ri.ValidationBatch.passedCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValidationBatch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalBarcodes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalBarcodes",
+            "rid": "ri.ValidationBatch.totalBarcodes",
             "status": {
               "type": "active"
             },
@@ -1591,18 +2380,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.ValidationBatch.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ValidCount",
-            "rid": "ri.ValidationBatch.validCount",
             "status": {
               "type": "active"
             },
@@ -1631,7 +2408,7 @@
     "ValidationResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1644,16 +2421,16 @@
           "cardinality": "ONE",
           "displayName": "barcode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BarcodeIdentifier.barcode-has-validation-result.ValidationResult",
+          "linkTypeRid": "ri.BarcodeIdentifier.barcode-has-result.ValidationResult",
           "objectTypeApiName": "BarcodeIdentifier",
           "status": "ACTIVE"
         },
         {
-          "apiName": "appliedRules",
+          "apiName": "profiles",
           "cardinality": "MANY",
-          "displayName": "appliedRules",
-          "linkTypeRid": "ri.ValidationResult.validation-result-uses-rule.Modulo10Rule",
-          "objectTypeApiName": "Modulo10Rule",
+          "displayName": "profiles",
+          "linkTypeRid": "ri.ValidationResult.validation-result-references-profile.FormatProfile",
+          "objectTypeApiName": "FormatProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1661,7 +2438,7 @@
         "aliases": [],
         "apiName": "ValidationResult",
         "datasources": [],
-        "description": "The outcome of a single shape-validation pass on a BarcodeIdentifier: whether the length and modulo-10 check digit are internally consistent.",
+        "description": "The outcome of validating a single barcode identifier against shape and modulo-10 check-digit rules.",
         "displayName": "Validation Result",
         "icon": {
           "color": "#2D72D2",
@@ -1671,12 +2448,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "computedCheckDigit": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValidationResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkDigitComputed": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ComputedCheckDigit",
-            "rid": "ri.ValidationResult.computedCheckDigit",
+            "displayName": "CheckDigitComputed",
+            "rid": "ri.ValidationResult.checkDigitComputed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkDigitExpected": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CheckDigitExpected",
+            "rid": "ri.ValidationResult.checkDigitExpected",
             "status": {
               "type": "active"
             },
@@ -1731,18 +2532,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "failureReason": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FailureReason",
-            "rid": "ri.ValidationResult.failureReason",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1755,12 +2544,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsValid",
-            "rid": "ri.ValidationResult.isValid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValidationResult.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValidationResult.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1802,6 +2603,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verdict": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verdict",
+            "rid": "ri.ValidationResult.verdict",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ValidationResult",
@@ -1809,54 +2622,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gtinBarcodeValidationGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "gtinBarcodeValidationGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.gtin-barcode-validation-to-repository-anchor.BarcodeIdentifier",
+          "objectTypeApiName": "BarcodeIdentifier",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "gtinBarcodeValidationDomainItems",
+          "cardinality": "MANY",
+          "displayName": "gtinBarcodeValidationDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.gtin-barcode-validation-to-canonical-parent.BarcodeIdentifier",
+          "objectTypeApiName": "BarcodeIdentifier",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiGtin",
-    "description": "A validator-only ontology for GS1 barcode number shape verification (length plus modulo-10 check digit) with canonicalisation to 14 digits, explicitly excluding any product, holder, or issuance regist",
-    "displayName": "GTIN Check-Digit Validator Ontology",
+    "description": "A validator-only ontology for GS1 GTIN barcode shape checking and modulo-10 check-digit verification, with no product or issuance registry.",
+    "displayName": "GTIN Barcode Validation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-gtin-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

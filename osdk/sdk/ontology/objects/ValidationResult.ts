@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BarcodeIdentifier } from './BarcodeIdentifier.js';
-import type { Modulo10Rule } from './Modulo10Rule.js';
+import type { FormatProfile } from './FormatProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,45 @@ import type {
 
 export namespace ValidationResult {
   export type PropertyKeys =
-    | 'computedCheckDigit'
+    | 'canonicalTargetId'
+    | 'checkDigitComputed'
+    | 'checkDigitExpected'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'failureReason'
     | 'governanceStatus'
-    | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verdict';
 
   export interface Links {
-    readonly appliedRules: Modulo10Rule.ObjectSet;
     readonly barcode: $SingleLinkAccessor<BarcodeIdentifier>;
+    readonly profiles: FormatProfile.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComputedCheckDigit'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly computedCheckDigit: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckDigitComputed'
+     */
+    readonly checkDigitComputed: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckDigitExpected'
+     */
+    readonly checkDigitExpected: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +84,21 @@ export namespace ValidationResult {
     /**
      *   property status: active
      *
-     *   display name: 'FailureReason'
-     */
-    readonly failureReason: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +117,12 @@ export namespace ValidationResult {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verdict'
+     */
+    readonly verdict: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface ValidationResult extends $ObjectTypeDefinition {
     strictProps: ValidationResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValidationResult';
-    description: 'The outcome of a single shape-validation pass on a BarcodeIdentifier: whether the length and modulo-10 check digit are internally consistent.';
+    description: 'The outcome of validating a single barcode identifier against shape and modulo-10 check-digit rules.';
     displayName: 'Validation Result';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface ValidationResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appliedRules: $ObjectMetadata.Link<Modulo10Rule, true>;
       barcode: $ObjectMetadata.Link<BarcodeIdentifier, false>;
+      profiles: $ObjectMetadata.Link<FormatProfile, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,21 @@ export interface ValidationResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComputedCheckDigit'
+       *   display name: 'CanonicalTargetId'
        */
-      computedCheckDigit: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckDigitComputed'
+       */
+      checkDigitComputed: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckDigitExpected'
+       */
+      checkDigitExpected: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +220,21 @@ export interface ValidationResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FailureReason'
-       */
-      failureReason: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'OntologyVerificationState'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +253,12 @@ export interface ValidationResult extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verdict'
+       */
+      verdict: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ValidationResult';
     status: 'ACTIVE';

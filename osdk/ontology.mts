@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-gtin under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,66 +128,25 @@ export const objBarcodeIdentifier = defineObject({
   apiName: "BarcodeIdentifier",
   displayName: "Barcode Identifier",
   pluralDisplayName: "Barcode Identifiers",
-  description: "A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 code submitted for shape validation. Stores the raw input and its canonicalised 14-digit form.",
+  description: "A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 barcode code submitted for shape and check-digit validation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    rawInput: str(),
-    canonicalDigits: str(),
-    declaredFormat: str(),
+    rawCode: str(),
+    canonicalCode: str(),
+    gtinFormat: str(),
+    digitCount: int(),
+    isShapeValid: bool(),
     submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objValidationResult = defineObject({
-  apiName: "ValidationResult",
-  displayName: "Validation Result",
-  pluralDisplayName: "Validation Results",
-  description: "The outcome of a single shape-validation pass on a BarcodeIdentifier: whether the length and modulo-10 check digit are internally consistent.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    isValid: bool(),
-    failureReason: str(),
-    computedCheckDigit: int(),
-    validatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objModulo10Rule = defineObject({
-  apiName: "Modulo10Rule",
-  displayName: "Modulo-10 Rule",
-  pluralDisplayName: "Modulo-10 Rules",
-  description: "The GS1 modulo-10 check-digit algorithm configuration: weight sequence, modulus, and digit-position mapping used by the validator.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    weightSequence: str(),
-    modulus: int(),
-    isActive: bool(),
-    versionLabel: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +156,50 @@ export const objFormatProfile = defineObject({
   apiName: "FormatProfile",
   displayName: "Format Profile",
   pluralDisplayName: "Format Profiles",
-  description: "A named barcode format profile (GTIN-8, UPC-12, EAN-13, JAN-13, GTIN-14) defining expected digit length and padding rules.",
+  description: "A configuration record defining the expected shape, length, and modulo-10 rule for a specific GTIN format.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    formatName: str(),
+    profileName: str(),
     expectedLength: int(),
-    padToLength: int(),
+    moduloBase: int(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objModulo10Rule = defineObject({
+  apiName: "Modulo10Rule",
+  displayName: "Modulo-10 Rule",
+  pluralDisplayName: "Modulo-10 Rules",
+  description: "A rule record encoding the GS1 modulo-10 check-digit algorithm parameters used during barcode validation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    ruleName: str(),
+    weightSequence: str(),
+    isEnabled: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,33 +209,112 @@ export const objValidationBatch = defineObject({
   apiName: "ValidationBatch",
   displayName: "Validation Batch",
   pluralDisplayName: "Validation Batchs",
-  description: "A batch run that groups multiple BarcodeIdentifier validations under a single execution context for throughput measurement and reporting.",
+  description: "A batch grouping of barcode identifiers submitted together for shape and check-digit validation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     batchLabel: str(),
-    totalProcessed: int(),
-    validCount: int(),
-    startedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalBarcodes: int(),
+    passedCount: int(),
+    failedCount: int(),
+    isClosed: bool(),
+    openedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkBarcodeHasValidationResult = defineLink({
-  apiName: "barcodeHasValidationResult",
+export const objValidationResult = defineObject({
+  apiName: "ValidationResult",
+  displayName: "Validation Result",
+  pluralDisplayName: "Validation Results",
+  description: "The outcome of validating a single barcode identifier against shape and modulo-10 check-digit rules.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    verdict: str(),
+    checkDigitComputed: int(),
+    checkDigitExpected: int(),
+    validatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objExecutionModeRecord = defineObject({
+  apiName: "ExecutionModeRecord",
+  displayName: "Execution Mode Record",
+  pluralDisplayName: "Execution Mode Records",
+  description: "Governed execution-mode record controlling whether validation runs in VALIDATE_ONLY or VALIDATE_AND_EXECUTE posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    mode: str(),
+    governedByDigest: str(),
+    setAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkBarcodeBelongsToBatch = defineLink({
+  apiName: "barcodeBelongsToBatch",
   one: {
     object: objBarcodeIdentifier,
     metadata: {
-      apiName: "validationResults",
-      displayName: "validationResults",
-      pluralDisplayName: "validationResults",
+      apiName: "barcodes",
+      displayName: "barcodes",
+      pluralDisplayName: "barcodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objValidationBatch,
+    metadata: {
+      apiName: "batch",
+      displayName: "batch",
+      pluralDisplayName: "batch",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkBarcodeHasResult = defineLink({
+  apiName: "barcodeHasResult",
+  one: {
+    object: objBarcodeIdentifier,
+    metadata: {
+      apiName: "results",
+      displayName: "results",
+      pluralDisplayName: "results",
       visibility: "NORMAL",
     },
   },
@@ -218,109 +330,132 @@ export const linkBarcodeHasValidationResult = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkValidationResultUsesRule = defineLink({
-  apiName: "validationResultUsesRule",
+export const linkFormatProfileUsesRule = defineLink({
+  apiName: "formatProfileUsesRule",
   one: {
-    object: objValidationResult,
+    object: objFormatProfile,
     metadata: {
-      apiName: "appliedRules",
-      displayName: "appliedRules",
-      pluralDisplayName: "appliedRules",
+      apiName: "rules",
+      displayName: "rules",
+      pluralDisplayName: "rules",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objModulo10Rule,
     metadata: {
-      apiName: "validationResult",
-      displayName: "validationResult",
-      pluralDisplayName: "validationResult",
+      apiName: "profile",
+      displayName: "profile",
+      pluralDisplayName: "profile",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBarcodeMatchesFormat = defineLink({
-  apiName: "barcodeMatchesFormat",
+export const linkValidationBatchGovernedByMode = defineLink({
+  apiName: "validationBatchGovernedByMode",
   one: {
-    object: objBarcodeIdentifier,
+    object: objValidationBatch,
     metadata: {
-      apiName: "formatProfiles",
-      displayName: "formatProfiles",
-      pluralDisplayName: "formatProfiles",
+      apiName: "modes",
+      displayName: "modes",
+      pluralDisplayName: "modes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objExecutionModeRecord,
+    metadata: {
+      apiName: "batch",
+      displayName: "batch",
+      pluralDisplayName: "batch",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkValidationResultReferencesProfile = defineLink({
+  apiName: "validationResultReferencesProfile",
+  one: {
+    object: objValidationResult,
+    metadata: {
+      apiName: "profiles",
+      displayName: "profiles",
+      pluralDisplayName: "profiles",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFormatProfile,
     metadata: {
-      apiName: "barcode",
-      displayName: "barcode",
-      pluralDisplayName: "barcode",
+      apiName: "result",
+      displayName: "result",
+      pluralDisplayName: "result",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBatchContainsBarcode = defineLink({
-  apiName: "batchContainsBarcode",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "gtinBarcodeValidationToRepositoryAnchor",
   one: {
-    object: objValidationBatch,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "batchBarcodes",
-      displayName: "batchBarcodes",
-      pluralDisplayName: "batchBarcodes",
+      apiName: "gtinBarcodeValidationGovernedRecords",
+      displayName: "gtinBarcodeValidationGovernedRecords",
+      pluralDisplayName: "gtinBarcodeValidationGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBarcodeIdentifier,
     metadata: {
-      apiName: "parentBatch",
-      displayName: "parentBatch",
-      pluralDisplayName: "parentBatch",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkBatchUsesRule = defineLink({
-  apiName: "batchUsesRule",
+export const linkToCanonicalParent = defineLink({
+  apiName: "gtinBarcodeValidationToCanonicalParent",
   one: {
-    object: objValidationBatch,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "batchRules",
-      displayName: "batchRules",
-      pluralDisplayName: "batchRules",
+      apiName: "gtinBarcodeValidationDomainItems",
+      displayName: "gtinBarcodeValidationDomainItems",
+      pluralDisplayName: "gtinBarcodeValidationDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objModulo10Rule,
+    object: objBarcodeIdentifier,
     metadata: {
-      apiName: "parentBatch",
-      displayName: "parentBatch",
-      pluralDisplayName: "parentBatch",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionValidateBarcodeShape = defineCreateObjectAction({
   objectType: objBarcodeIdentifier,
   apiName: "validate-barcode-shape",
   displayName: "Validate Barcode Shape",
-  description: "Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.",
+  description: "Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    rawInput: reqStr(),
-    canonicalDigits: reqStr(),
-    declaredFormat: reqStr(),
+    rawCode: reqStr(),
+    canonicalCode: reqStr(),
+    gtinFormat: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -333,51 +468,13 @@ export const actionCanonicaliseBarcodeDigits = defineCreateObjectAction({
   objectType: objBarcodeIdentifier,
   apiName: "canonicalise-barcode-digits",
   displayName: "Canonicalise Barcode Digits",
-  description: "Left-zero-pads the rawInput to 14 digits and updates the canonicalDigits property.",
+  description: "Left-zero-pads the raw barcode code to 14 digits and stores the canonical form.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    rawInput: reqStr(),
-    canonicalDigits: reqStr(),
-    declaredFormat: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateFormatProfile = defineCreateObjectAction({
-  objectType: objFormatProfile,
-  apiName: "activate-format-profile",
-  displayName: "Activate Format Profile",
-  description: "Sets isActive to true on a FormatProfile, making it available for barcode validation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    formatName: reqStr(),
-    expectedLength: reqInt(),
-    padToLength: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionDeactivateModulo10Rule = defineCreateObjectAction({
-  objectType: objModulo10Rule,
-  apiName: "deactivate-modulo10-rule",
-  displayName: "Deactivate Modulo-10 Rule",
-  description: "Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    weightSequence: reqStr(),
-    modulus: reqInt(),
-    isActive: reqBool(),
+    rawCode: reqStr(),
+    canonicalCode: reqStr(),
+    gtinFormat: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -390,13 +487,70 @@ export const actionCloseValidationBatch = defineCreateObjectAction({
   objectType: objValidationBatch,
   apiName: "close-validation-batch",
   displayName: "Close Validation Batch",
-  description: "Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete.",
+  description: "Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     batchLabel: reqStr(),
-    totalProcessed: reqInt(),
-    validCount: reqInt(),
+    totalBarcodes: reqInt(),
+    passedCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateFormatProfile = defineCreateObjectAction({
+  objectType: objFormatProfile,
+  apiName: "activate-format-profile",
+  displayName: "Activate Format Profile",
+  description: "Sets a format profile to active status so it can be used for barcode validation.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    profileName: reqStr(),
+    expectedLength: reqInt(),
+    moduloBase: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeactivateModulo10Rule = defineCreateObjectAction({
+  objectType: objModulo10Rule,
+  apiName: "deactivate-modulo10-rule",
+  displayName: "Deactivate Modulo-10 Rule",
+  description: "Disables a modulo-10 check-digit rule, preventing its use in validation computations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    ruleName: reqStr(),
+    weightSequence: reqStr(),
+    isEnabled: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSetExecutionMode = defineCreateObjectAction({
+  objectType: objExecutionModeRecord,
+  apiName: "set-execution-mode",
+  displayName: "Set Execution Mode",
+  description: "Updates the governed execution mode between VALIDATE_ONLY and VALIDATE_AND_EXECUTE with egress posture binding.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    mode: reqStr(),
+    governedByDigest: reqStr(),
+    setAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

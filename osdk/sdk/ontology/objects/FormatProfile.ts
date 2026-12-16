@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BarcodeIdentifier } from './BarcodeIdentifier.js';
+import type { Modulo10Rule } from './Modulo10Rule.js';
+import type { ValidationResult } from './ValidationResult.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,40 @@ import type {
 
 export namespace FormatProfile {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'expectedLength'
-    | 'formatName'
     | 'governanceStatus'
     | 'isActive'
-    | 'padToLength'
+    | 'moduloBase'
+    | 'ontologyVerificationState'
+    | 'profileName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly barcode: $SingleLinkAccessor<BarcodeIdentifier>;
+    readonly result: $SingleLinkAccessor<ValidationResult>;
+    readonly rules: Modulo10Rule.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,12 +85,6 @@ export namespace FormatProfile {
     /**
      *   property status: active
      *
-     *   display name: 'FormatName'
-     */
-    readonly formatName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -85,9 +97,27 @@ export namespace FormatProfile {
     /**
      *   property status: active
      *
-     *   display name: 'PadToLength'
+     *   display name: 'ModuloBase'
      */
-    readonly padToLength: $PropType['integer'] | undefined;
+    readonly moduloBase: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProfileName'
+     */
+    readonly profileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface FormatProfile extends $ObjectTypeDefinition {
     strictProps: FormatProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FormatProfile';
-    description: 'A named barcode format profile (GTIN-8, UPC-12, EAN-13, JAN-13, GTIN-14) defining expected digit length and padding rules.';
+    description: 'A configuration record defining the expected shape, length, and modulo-10 rule for a specific GTIN format.';
     displayName: 'Format Profile';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,31 @@ export interface FormatProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      barcode: $ObjectMetadata.Link<BarcodeIdentifier, false>;
+      result: $ObjectMetadata.Link<ValidationResult, false>;
+      rules: $ObjectMetadata.Link<Modulo10Rule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +227,6 @@ export interface FormatProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FormatName'
-       */
-      formatName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,9 +239,27 @@ export interface FormatProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PadToLength'
+       *   display name: 'ModuloBase'
        */
-      padToLength: $PropertyDef<'integer', 'nullable', 'single'>;
+      moduloBase: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProfileName'
+       */
+      profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

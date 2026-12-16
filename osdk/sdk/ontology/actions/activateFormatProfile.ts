@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateFormatProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,12 +53,6 @@ export namespace activateFormatProfile {
       nullable: false;
       type: 'integer';
     };
-    formatName: {
-      displayName: 'FormatName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -59,11 +65,29 @@ export namespace activateFormatProfile {
       nullable: true;
       type: 'boolean';
     };
-    padToLength: {
-      displayName: 'PadToLength';
+    moduloBase: {
+      displayName: 'ModuloBase';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    profileName: {
+      displayName: 'ProfileName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,13 @@ export namespace activateFormatProfile {
   };
 
   /**
-   * Sets isActive to true on a FormatProfile, making it available for barcode validation.
+   * Sets a format profile to active status so it can be used for barcode validation.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +121,17 @@ export namespace activateFormatProfile {
 
     readonly expectedLength: ActionParam.PrimitiveType<'integer'>;
 
-    readonly formatName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly padToLength: ActionParam.PrimitiveType<'integer'>;
+    readonly moduloBase: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly profileName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace activateFormatProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to true on a FormatProfile, making it available for barcode validation.
+     * Sets a format profile to active status so it can be used for barcode validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateFormatProfile.Params,
@@ -124,28 +156,32 @@ export namespace activateFormatProfile {
 }
 
 /**
- * Sets isActive to true on a FormatProfile, making it available for barcode validation.
+ * Sets a format profile to active status so it can be used for barcode validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} expectedLength
- * @param {ActionParam.PrimitiveType<"string">} formatName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"integer">} padToLength
+ * @param {ActionParam.PrimitiveType<"integer">} moduloBase
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} profileName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateFormatProfile extends ActionDefinition<activateFormatProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateFormatProfile';
-    description: 'Sets isActive to true on a FormatProfile, making it available for barcode validation.';
+    description: 'Sets a format profile to active status so it can be used for barcode validation.';
     displayName: 'Activate Format Profile';
     modifiedEntities: {
       FormatProfile: {
