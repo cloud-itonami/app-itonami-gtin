@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValidationResult } from './ValidationResult.js';
-import type { FormatProfile } from './FormatProfile.js';
 import type { ValidationBatch } from './ValidationBatch.js';
+import type { ValidationResult } from './ValidationResult.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +20,43 @@ import type {
 
 export namespace BarcodeIdentifier {
   export type PropertyKeys =
-    | 'canonicalDigits'
+    | 'canonicalCode'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'declaredFormat'
+    | 'digitCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'rawInput'
+    | 'gtinFormat'
+    | 'isShapeValid'
+    | 'ontologyVerificationState'
+    | 'rawCode'
+    | 'repositoryAnchorId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly formatProfiles: FormatProfile.ObjectSet;
-    readonly parentBatch: $SingleLinkAccessor<ValidationBatch>;
-    readonly validationResults: ValidationResult.ObjectSet;
+    readonly barcodes: ValidationBatch.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly results: ValidationResult.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CanonicalDigits'
+     *   display name: 'CanonicalCode'
      */
-    readonly canonicalDigits: $PropType['string'] | undefined;
+    readonly canonicalCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +66,9 @@ export namespace BarcodeIdentifier {
     /**
      *   property status: active
      *
-     *   display name: 'DeclaredFormat'
+     *   display name: 'DigitCount'
      */
-    readonly declaredFormat: $PropType['string'] | undefined;
+    readonly digitCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +96,33 @@ export namespace BarcodeIdentifier {
     /**
      *   property status: active
      *
-     *   display name: 'RawInput'
+     *   display name: 'GtinFormat'
      */
-    readonly rawInput: $PropType['string'] | undefined;
+    readonly gtinFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsShapeValid'
+     */
+    readonly isShapeValid: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RawCode'
+     */
+    readonly rawCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +171,7 @@ export interface BarcodeIdentifier extends $ObjectTypeDefinition {
     strictProps: BarcodeIdentifier.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BarcodeIdentifier';
-    description: 'A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 code submitted for shape validation. Stores the raw input and its canonicalised 14-digit form.';
+    description: 'A GTIN-8, UPC-12, EAN-13, JAN-13, or GTIN-14 barcode code submitted for shape and check-digit validation.';
     displayName: 'Barcode Identifier';
     icon: {
       type: 'blueprint';
@@ -143,15 +180,16 @@ export interface BarcodeIdentifier extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      formatProfiles: $ObjectMetadata.Link<FormatProfile, true>;
-      parentBatch: $ObjectMetadata.Link<ValidationBatch, false>;
-      validationResults: $ObjectMetadata.Link<ValidationResult, true>;
+      barcodes: $ObjectMetadata.Link<ValidationBatch, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      results: $ObjectMetadata.Link<ValidationResult, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +198,15 @@ export interface BarcodeIdentifier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CanonicalDigits'
+       *   display name: 'CanonicalCode'
        */
-      canonicalDigits: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +216,9 @@ export interface BarcodeIdentifier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeclaredFormat'
+       *   display name: 'DigitCount'
        */
-      declaredFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      digitCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +246,33 @@ export interface BarcodeIdentifier extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RawInput'
+       *   display name: 'GtinFormat'
        */
-      rawInput: $PropertyDef<'string', 'nullable', 'single'>;
+      gtinFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsShapeValid'
+       */
+      isShapeValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RawCode'
+       */
+      rawCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

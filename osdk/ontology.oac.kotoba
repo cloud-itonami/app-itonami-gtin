@@ -2,107 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.gtincheckdigitvalidation.ontology
+(ontology cloud.itonami.gtinbarcodevalidation.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-gtin")
-  (:iri-base "https://itonami.cloud/ns/gtin-check-digit-validation#")
+  (:iri-base "https://itonami.cloud/ns/gtin-barcode-validation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :gtin-check-digit-validation/BarcodeIdentifier
+  (class :gtin-barcode-validation/BarcodeIdentifier
     (:extends [:kotoba/Resource])
-    (:implements [:gtin-check-digit-validation/DomainGovernedArtifact])
-    (:primary-key :gtin-check-digit-validation/entityId)
-    (:required [:gtin-check-digit-validation/entityId :gtin-check-digit-validation/rawInput :gtin-check-digit-validation/canonicalDigits :gtin-check-digit-validation/declaredFormat :gtin-check-digit-validation/submittedAt])
-    (:invariant "canonicalDigits.length === 14 && rawInput !== null")
-    (:meaning "Enforces that every BarcodeIdentifier has a canonicalDigits value of exactly 14 characters and that rawInput is never null."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/rawCode :gtin-barcode-validation/canonicalCode :gtin-barcode-validation/gtinFormat :gtin-barcode-validation/digitCount :gtin-barcode-validation/isShapeValid :gtin-barcode-validation/submittedAt])
+    (:invariant "digitCount must be a positive integer and rawCode must contain only digits and optional leading whitespace; canonicalCode length must equal")
+    (:meaning "Enforces that a barcode identifier's raw code conforms to the expected digit-length and character-set for its declared GTIN format before an"))
 
-  (class :gtin-check-digit-validation/ValidationResult
+  (class :gtin-barcode-validation/FormatProfile
     (:extends [:kotoba/Resource])
-    (:implements [:gtin-check-digit-validation/DomainGovernedArtifact])
-    (:primary-key :gtin-check-digit-validation/entityId)
-    (:required [:gtin-check-digit-validation/entityId :gtin-check-digit-validation/isValid :gtin-check-digit-validation/failureReason :gtin-check-digit-validation/computedCheckDigit :gtin-check-digit-validation/validatedAt])
-    (:invariant "isValid === true ? (computedCheckDigit !== null && failureReason === null) : true")
-    (:meaning "Guarantees that a ValidationResult with isValid=true has a non-empty computedCheckDigit and a null failureReason."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/profileName :gtin-barcode-validation/expectedLength :gtin-barcode-validation/moduloBase :gtin-barcode-validation/isActive :gtin-barcode-validation/activatedAt])
+    (:invariant "checkDigitComputed must equal checkDigitExpected when verdict is PASS; any mismatch yields FAIL_CHECK_DIGIT.")
+    (:meaning "Guarantees that the GS1 modulo-10 check-digit algorithm is applied correctly: the computed check digit matches the final digit of the canoni"))
 
-  (class :gtin-check-digit-validation/Modulo10Rule
+  (class :gtin-barcode-validation/Modulo10Rule
     (:extends [:kotoba/Resource])
-    (:implements [:gtin-check-digit-validation/DomainGovernedArtifact])
-    (:primary-key :gtin-check-digit-validation/entityId)
-    (:required [:gtin-check-digit-validation/entityId :gtin-check-digit-validation/weightSequence :gtin-check-digit-validation/modulus :gtin-check-digit-validation/isActive :gtin-check-digit-validation/versionLabel])
-    (:invariant "forall (p1, p2 in FormatProfile): p1.formatName === p2.formatName && p1.isActive && p2.isActive => p1.entityId === p2.entityId")
-    (:meaning "Ensures no two FormatProfile instances share the same formatName while both are active."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/ruleName :gtin-barcode-validation/weightSequence :gtin-barcode-validation/isEnabled :gtin-barcode-validation/lastModifiedAt])
+    (:invariant "If isClosed is true then closedAt must be non-null and no new barcodes may be linked after the closedAt timestamp.")
+    (:meaning "Ensures that a validation batch cannot be reopened after closure and that all barcodes within it have terminal validation results."))
 
-  (class :gtin-check-digit-validation/FormatProfile
+  (class :gtin-barcode-validation/ValidationBatch
     (:extends [:kotoba/Resource])
-    (:implements [:gtin-check-digit-validation/DomainGovernedArtifact])
-    (:primary-key :gtin-check-digit-validation/entityId)
-    (:required [:gtin-check-digit-validation/entityId :gtin-check-digit-validation/formatName :gtin-check-digit-validation/expectedLength :gtin-check-digit-validation/padToLength :gtin-check-digit-validation/isActive])
-    (:invariant "validCount <= totalProcessed && totalProcessed >= 0")
-    (:meaning "Validates that a closed ValidationBatch has validCount <= totalProcessed and totalProcessed >= 0."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/batchLabel :gtin-barcode-validation/totalBarcodes :gtin-barcode-validation/passedCount :gtin-barcode-validation/failedCount :gtin-barcode-validation/isClosed :gtin-barcode-validation/openedAt])
+    (:invariant "governedByDigest must match the validationDigest of the associated ValidationBatch; egressPermitted must be false when mode is VALIDATE_ONLY")
+    (:meaning "Binds the execution mode to a specific validation digest so that VALIDATE_ONLY admissions cannot silently escalate to VALIDATE_AND_EXECUTE."))
 
-  (class :gtin-check-digit-validation/ValidationBatch
+  (class :gtin-barcode-validation/ValidationResult
     (:extends [:kotoba/Resource])
-    (:implements [:gtin-check-digit-validation/DomainGovernedArtifact])
-    (:primary-key :gtin-check-digit-validation/entityId)
-    (:required [:gtin-check-digit-validation/entityId :gtin-check-digit-validation/batchLabel :gtin-check-digit-validation/totalProcessed :gtin-check-digit-validation/validCount :gtin-check-digit-validation/startedAt])
-    (:invariant "exists (vr in ValidationResult where vr.appliedRules contains rule) => rule.weightSequence and rule.modulus are unchanged")
-    (:meaning "Prevents modification of a Modulo10Rule's weightSequence or modulus once it has been referenced by any ValidationResult."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/verdict :gtin-barcode-validation/checkDigitComputed :gtin-barcode-validation/checkDigitExpected :gtin-barcode-validation/validatedAt])
+    (:invariant "isActive must be true and the linked Modulo10Rule.isEnabled must be true before any ValidationResult can reference this profile.")
+    (:meaning "Prevents a format profile from being used for validation unless it is active and its associated modulo-10 rule is enabled."))
 
-  (relation :gtin-check-digit-validation/barcodeHasValidationResult
-    (:from :gtin-check-digit-validation/BarcodeIdentifier)
-    (:to :gtin-check-digit-validation/ValidationResult)
-    (:foreign-key :gtin-check-digit-validation/entityId))
+  (class :gtin-barcode-validation/ExecutionModeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :gtin-barcode-validation/entityId)
+    (:required [:gtin-barcode-validation/entityId :gtin-barcode-validation/mode :gtin-barcode-validation/governedByDigest :gtin-barcode-validation/setAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Governed execution-mode record controlling whether validation runs in VALIDATE_ONLY or VALIDATE_AND_EXECUTE posture."))
 
-  (relation :gtin-check-digit-validation/validationResultUsesRule
-    (:from :gtin-check-digit-validation/ValidationResult)
-    (:to :gtin-check-digit-validation/Modulo10Rule)
-    (:foreign-key :gtin-check-digit-validation/entityId))
+  (relation :gtin-barcode-validation/barcodeBelongsToBatch
+    (:from :gtin-barcode-validation/BarcodeIdentifier)
+    (:to :gtin-barcode-validation/ValidationBatch)
+    (:foreign-key :gtin-barcode-validation/entityId))
 
-  (relation :gtin-check-digit-validation/barcodeMatchesFormat
-    (:from :gtin-check-digit-validation/BarcodeIdentifier)
-    (:to :gtin-check-digit-validation/FormatProfile)
-    (:foreign-key :gtin-check-digit-validation/entityId))
+  (relation :gtin-barcode-validation/barcodeHasResult
+    (:from :gtin-barcode-validation/BarcodeIdentifier)
+    (:to :gtin-barcode-validation/ValidationResult)
+    (:foreign-key :gtin-barcode-validation/entityId))
 
-  (relation :gtin-check-digit-validation/batchContainsBarcode
-    (:from :gtin-check-digit-validation/ValidationBatch)
-    (:to :gtin-check-digit-validation/BarcodeIdentifier)
-    (:foreign-key :gtin-check-digit-validation/entityId))
+  (relation :gtin-barcode-validation/formatProfileUsesRule
+    (:from :gtin-barcode-validation/FormatProfile)
+    (:to :gtin-barcode-validation/Modulo10Rule)
+    (:foreign-key :gtin-barcode-validation/entityId))
 
-  (relation :gtin-check-digit-validation/batchUsesRule
-    (:from :gtin-check-digit-validation/ValidationBatch)
-    (:to :gtin-check-digit-validation/Modulo10Rule)
-    (:foreign-key :gtin-check-digit-validation/entityId))
+  (relation :gtin-barcode-validation/validationBatchGovernedByMode
+    (:from :gtin-barcode-validation/ValidationBatch)
+    (:to :gtin-barcode-validation/ExecutionModeRecord)
+    (:foreign-key :gtin-barcode-validation/entityId))
 
-  (action :gtin-check-digit-validation/validate-barcode-shape
-    (:target :gtin-check-digit-validation/BarcodeIdentifier)
+  (relation :gtin-barcode-validation/validationResultReferencesProfile
+    (:from :gtin-barcode-validation/ValidationResult)
+    (:to :gtin-barcode-validation/FormatProfile)
+    (:foreign-key :gtin-barcode-validation/entityId))
+
+  (cross-relation :gtin-barcode-validation/gtinBarcodeValidationToRepositoryAnchor
+    (:from :gtin-barcode-validation/BarcodeIdentifier)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :gtin-barcode-validation/repositoryAnchorId))
+
+  (cross-relation :gtin-barcode-validation/gtinBarcodeValidationToCanonicalParent
+    (:from :gtin-barcode-validation/BarcodeIdentifier)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :gtin-barcode-validation/canonicalTargetId))
+
+  (action :gtin-barcode-validation/validate-barcode-shape
+    (:target :gtin-barcode-validation/BarcodeIdentifier)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode."))
+    (:meaning "Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format."))
 
-  (action :gtin-check-digit-validation/canonicalise-barcode-digits
-    (:target :gtin-check-digit-validation/BarcodeIdentifier)
+  (action :gtin-barcode-validation/canonicalise-barcode-digits
+    (:target :gtin-barcode-validation/BarcodeIdentifier)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Left-zero-pads the rawInput to 14 digits and updates the canonicalDigits property."))
+    (:meaning "Left-zero-pads the raw barcode code to 14 digits and stores the canonical form."))
 
-  (action :gtin-check-digit-validation/activate-format-profile
-    (:target :gtin-check-digit-validation/FormatProfile)
+  (action :gtin-barcode-validation/close-validation-batch
+    (:target :gtin-barcode-validation/ValidationBatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to true on a FormatProfile, making it available for barcode validation."))
+    (:meaning "Marks a validation batch as closed, preventing further barcode submissions and recording the close timestamp."))
 
-  (action :gtin-check-digit-validation/deactivate-modulo10-rule
-    (:target :gtin-check-digit-validation/Modulo10Rule)
+  (action :gtin-barcode-validation/activate-format-profile
+    (:target :gtin-barcode-validation/FormatProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations."))
+    (:meaning "Sets a format profile to active status so it can be used for barcode validation."))
 
-  (action :gtin-check-digit-validation/close-validation-batch
-    (:target :gtin-check-digit-validation/ValidationBatch)
+  (action :gtin-barcode-validation/deactivate-modulo10-rule
+    (:target :gtin-barcode-validation/Modulo10Rule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalises a ValidationBatch by recording the totalProcessed, validCount, and marking the batch as complete."))
+    (:meaning "Disables a modulo-10 check-digit rule, preventing its use in validation computations."))
+
+  (action :gtin-barcode-validation/set-execution-mode
+    (:target :gtin-barcode-validation/ExecutionModeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the governed execution mode between VALIDATE_ONLY and VALIDATE_AND_EXECUTE with egress posture binding."))
 
 )

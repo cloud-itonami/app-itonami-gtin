@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/gtin-check-digit-validation-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/gtin-barcode-validation-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-gtin-v1';
 /**

@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BarcodeIdentifier } from './BarcodeIdentifier.js';
-import type { Modulo10Rule } from './Modulo10Rule.js';
+import type { ExecutionModeRecord } from './ExecutionModeRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +19,25 @@ import type {
 export namespace ValidationBatch {
   export type PropertyKeys =
     | 'batchLabel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'failedCount'
     | 'governanceStatus'
-    | 'startedAt'
-    | 'totalProcessed'
+    | 'isClosed'
+    | 'ontologyVerificationState'
+    | 'openedAt'
+    | 'passedCount'
+    | 'repositoryAnchorId'
+    | 'totalBarcodes'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly batchBarcodes: BarcodeIdentifier.ObjectSet;
-    readonly batchRules: Modulo10Rule.ObjectSet;
+    readonly batch: $SingleLinkAccessor<BarcodeIdentifier>;
+    readonly modes: ExecutionModeRecord.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +47,12 @@ export namespace ValidationBatch {
      *   display name: 'BatchLabel'
      */
     readonly batchLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +80,51 @@ export namespace ValidationBatch {
     /**
      *   property status: active
      *
+     *   display name: 'FailedCount'
+     */
+    readonly failedCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'IsClosed'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalProcessed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly totalProcessed: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OpenedAt'
+     */
+    readonly openedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PassedCount'
+     */
+    readonly passedCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalBarcodes'
+     */
+    readonly totalBarcodes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +137,6 @@ export namespace ValidationBatch {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidCount'
-     */
-    readonly validCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +167,7 @@ export interface ValidationBatch extends $ObjectTypeDefinition {
     strictProps: ValidationBatch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ValidationBatch';
-    description: 'A batch run that groups multiple BarcodeIdentifier validations under a single execution context for throughput measurement and reporting.';
+    description: 'A batch grouping of barcode identifiers submitted together for shape and check-digit validation.';
     displayName: 'Validation Batch';
     icon: {
       type: 'blueprint';
@@ -141,14 +176,14 @@ export interface ValidationBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchBarcodes: $ObjectMetadata.Link<BarcodeIdentifier, true>;
-      batchRules: $ObjectMetadata.Link<Modulo10Rule, true>;
+      batch: $ObjectMetadata.Link<BarcodeIdentifier, false>;
+      modes: $ObjectMetadata.Link<ExecutionModeRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +195,12 @@ export interface ValidationBatch extends $ObjectTypeDefinition {
        *   display name: 'BatchLabel'
        */
       batchLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +228,51 @@ export interface ValidationBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FailedCount'
+       */
+      failedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'IsClosed'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalProcessed'
+       *   display name: 'OntologyVerificationState'
        */
-      totalProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OpenedAt'
+       */
+      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PassedCount'
+       */
+      passedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalBarcodes'
+       */
+      totalBarcodes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +285,6 @@ export interface ValidationBatch extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidCount'
-       */
-      validCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ValidationBatch';
     status: 'ACTIVE';

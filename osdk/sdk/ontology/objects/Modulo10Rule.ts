@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValidationResult } from './ValidationResult.js';
-import type { ValidationBatch } from './ValidationBatch.js';
+import type { FormatProfile } from './FormatProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,32 @@ import type {
 
 export namespace Modulo10Rule {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'modulus'
+    | 'isEnabled'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'ruleName'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versionLabel'
     | 'weightSequence';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<ValidationBatch>;
-    readonly validationResult: $SingleLinkAccessor<ValidationResult>;
+    readonly profile: $SingleLinkAccessor<FormatProfile>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,15 +76,33 @@ export namespace Modulo10Rule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEnabled'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Modulus'
+     *   display name: 'LastModifiedAt'
      */
-    readonly modulus: $PropType['integer'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleName'
+     */
+    readonly ruleName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,12 +115,6 @@ export namespace Modulo10Rule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VersionLabel'
-     */
-    readonly versionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface Modulo10Rule extends $ObjectTypeDefinition {
     strictProps: Modulo10Rule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Modulo10Rule';
-    description: 'The GS1 modulo-10 check-digit algorithm configuration: weight sequence, modulus, and digit-position mapping used by the validator.';
+    description: 'A rule record encoding the GS1 modulo-10 check-digit algorithm parameters used during barcode validation.';
     displayName: 'Modulo-10 Rule';
     icon: {
       type: 'blueprint';
@@ -141,19 +160,24 @@ export interface Modulo10Rule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<ValidationBatch, false>;
-      validationResult: $ObjectMetadata.Link<ValidationResult, false>;
+      profile: $ObjectMetadata.Link<FormatProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,15 +211,33 @@ export interface Modulo10Rule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEnabled'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Modulus'
+       *   display name: 'LastModifiedAt'
        */
-      modulus: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleName'
+       */
+      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,12 +250,6 @@ export interface Modulo10Rule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VersionLabel'
-       */
-      versionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

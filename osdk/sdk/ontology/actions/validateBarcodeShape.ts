@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateBarcodeShape {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    canonicalDigits: {
-      displayName: 'CanonicalDigits';
+    canonicalCode: {
+      displayName: 'CanonicalCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,11 +29,11 @@ export namespace validateBarcodeShape {
       nullable: false;
       type: 'timestamp';
     };
-    declaredFormat: {
-      displayName: 'DeclaredFormat';
+    digitCount: {
+      displayName: 'DigitCount';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,10 +59,34 @@ export namespace validateBarcodeShape {
       nullable: false;
       type: 'string';
     };
-    rawInput: {
-      displayName: 'RawInput';
+    gtinFormat: {
+      displayName: 'GtinFormat';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isShapeValid: {
+      displayName: 'IsShapeValid';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rawCode: {
+      displayName: 'RawCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     submittedAt: {
@@ -80,14 +110,16 @@ export namespace validateBarcodeShape {
   };
 
   /**
-   * Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.
+   * Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.
    */
   export interface Params {
-    readonly canonicalDigits: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly declaredFormat: ActionParam.PrimitiveType<'string'>;
+    readonly digitCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,7 +129,15 @@ export namespace validateBarcodeShape {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly rawInput: ActionParam.PrimitiveType<'string'>;
+    readonly gtinFormat: ActionParam.PrimitiveType<'string'>;
+
+    readonly isShapeValid?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rawCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace validateBarcodeShape {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.
+     * Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateBarcodeShape.Params,
@@ -124,20 +164,25 @@ export namespace validateBarcodeShape {
 }
 
 /**
- * Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.
+ * Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} canonicalDigits
+ * @param {ActionParam.PrimitiveType<"string">} canonicalCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} declaredFormat
+ * @param {ActionParam.PrimitiveType<"integer">} [digitCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} rawInput
+ * @param {ActionParam.PrimitiveType<"string">} gtinFormat
+ * @param {ActionParam.PrimitiveType<"boolean">} [isShapeValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} rawCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +190,7 @@ export namespace validateBarcodeShape {
 export interface validateBarcodeShape extends ActionDefinition<validateBarcodeShape.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateBarcodeShape';
-    description: 'Runs the modulo-10 check-digit and length validation on a BarcodeIdentifier, producing a ValidationResult linked to the barcode.';
+    description: 'Checks whether a barcode identifier has the correct length and character composition for its declared GTIN format.';
     displayName: 'Validate Barcode Shape';
     modifiedEntities: {
       BarcodeIdentifier: {

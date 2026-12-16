@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateModulo10Rule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,17 +47,35 @@ export namespace deactivateModulo10Rule {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEnabled: {
+      displayName: 'IsEnabled';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    modulus: {
-      displayName: 'Modulus';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleName: {
+      displayName: 'RuleName';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -65,12 +89,6 @@ export namespace deactivateModulo10Rule {
       nullable: false;
       type: 'string';
     };
-    versionLabel: {
-      displayName: 'VersionLabel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     weightSequence: {
       displayName: 'WeightSequence';
       multiplicity: false;
@@ -80,9 +98,11 @@ export namespace deactivateModulo10Rule {
   };
 
   /**
-   * Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.
+   * Disables a modulo-10 check-digit rule, preventing its use in validation computations.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,15 +113,19 @@ export namespace deactivateModulo10Rule {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly modulus: ActionParam.PrimitiveType<'integer'>;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly versionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly weightSequence: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +133,7 @@ export namespace deactivateModulo10Rule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.
+     * Disables a modulo-10 check-digit rule, preventing its use in validation computations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateModulo10Rule.Params,
@@ -124,28 +148,31 @@ export namespace deactivateModulo10Rule {
 }
 
 /**
- * Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.
+ * Disables a modulo-10 check-digit rule, preventing its use in validation computations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"integer">} modulus
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} ruleName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [versionLabel]
  * @param {ActionParam.PrimitiveType<"string">} weightSequence
  */
 export interface deactivateModulo10Rule extends ActionDefinition<deactivateModulo10Rule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateModulo10Rule';
-    description: 'Sets isActive to false on a Modulo10Rule, preventing it from being applied to new validations.';
+    description: 'Disables a modulo-10 check-digit rule, preventing its use in validation computations.';
     displayName: 'Deactivate Modulo-10 Rule';
     modifiedEntities: {
       Modulo10Rule: {
